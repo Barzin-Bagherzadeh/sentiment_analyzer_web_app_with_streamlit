@@ -1,10 +1,14 @@
-# Better Features and Honest Evaluation
+# IMDB Movie Review Sentiment Analysis
 
 A machine learning project focused on **IMDB movie review sentiment analysis** using Natural Language Processing (NLP) and Scikit-learn.
 
-The project is developed in two stages. The first stage builds a baseline sentiment classifier using Bag-of-Words features and Logistic Regression. The second stage improves feature extraction using TF-IDF and word pairs, compares different classification models, and evaluates their performance using multiple metrics.
+The project is developed in three stages:
 
-An interactive web application built with Streamlit is also included in the project.
+- **Week 1 – Initial Sentiment Analysis:** Building a baseline sentiment classifier using Bag-of-Words features and Logistic Regression.
+- **Week 2 – Better Features and Honest Evaluation:** Improving feature extraction using TF-IDF and word pairs, comparing classification models, tuning hyperparameters, and evaluating performance using multiple metrics.
+- **Week 3 – Sentiment Analyzer Web App:** Developing an interactive web application using Streamlit to analyze individual movie reviews and perform batch sentiment analysis on CSV files.
+
+The project demonstrates the complete workflow of a traditional machine learning classification task, from data exploration and preprocessing to model training, evaluation, deployment, and interactive predictions.
 
 ## Table of Contents
 
@@ -14,6 +18,7 @@ An interactive web application built with Streamlit is also included in the proj
 - [Project Workflow](#project-workflow)
 - [Week 1: Initial Sentiment Analysis](#week-1-initial-sentiment-analysis)
 - [Week 2: Better Features and Honest Evaluation](#week-2-better-features-and-honest-evaluation)
+- [Week 3: Sentiment Analyzer Web App](#week-3-sentiment-analyzer-web-app)
 - [Technologies and Libraries](#technologies-and-libraries)
 - [Model Evaluation](#model-evaluation)
 - [Feature Analysis](#feature-analysis)
@@ -43,9 +48,12 @@ The project follows a practical text classification workflow, including:
 - Model training
 - Model evaluation
 - Error analysis
+- Hyperparameter optimization
 - Pipeline saving and loading
+- Making predictions on new text
+- Developing an interactive web application
 
-The project is organized into two stages:
+The project is organized into three stages.
 
 **Week 1 – Initial Sentiment Analysis**
 
@@ -53,7 +61,11 @@ A baseline Logistic Regression model is developed using `CountVectorizer`. A sec
 
 **Week 2 – Better Features and Honest Evaluation**
 
-The baseline approach is improved and evaluated using TF-IDF, word pairs (bigrams), Logistic Regression, and Multinomial Naive Bayes. Additional evaluation metrics and feature analysis are introduced to gain a better understanding of model performance.
+The baseline approach is improved and evaluated using TF-IDF, word pairs (bigrams), Logistic Regression, and Multinomial Naive Bayes. Additional evaluation metrics, hyperparameter optimization, and feature analysis are introduced to gain a better understanding of model performance.
+
+**Week 3 – Sentiment Analyzer Web App**
+
+The final machine learning pipeline from Week 2 is integrated into a Streamlit application. The application allows users to analyze individual movie reviews and upload CSV files for batch sentiment prediction.
 
 ## Project Objectives
 
@@ -75,6 +87,10 @@ The main objectives of this project are to:
 - Optimize model parameters using GridSearchCV.
 - Save and reload a complete machine learning pipeline.
 - Make predictions directly from raw text.
+- Develop an interactive sentiment analysis application using Streamlit.
+- Perform individual and batch sentiment predictions.
+- Validate user input and handle common file-related errors.
+- Visualize batch prediction results and allow users to download them.
 
 ## Dataset
 
@@ -102,7 +118,7 @@ After downloading the dataset, place the CSV file in the following directory:
 
 ## Project Workflow
 
-The project is divided into two main stages.
+The project is divided into three main stages.
 
 # Week 1: Initial Sentiment Analysis
 
@@ -363,6 +379,115 @@ The tuned Logistic Regression model is selected as the final model because it ac
 
 The selected model is then used for feature analysis, saving, and prediction.
 
+# Week 3: Sentiment Analyzer Web App
+
+The third stage focuses on turning the final machine learning pipeline developed in Week 2 into an interactive web application using Streamlit.
+
+Instead of requiring users to run notebook cells or write Python code, the application provides a simple interface for analyzing movie reviews.
+
+The application uses the saved `sentiment_pipeline.joblib` file, which contains the final tuned Logistic Regression pipeline from Week 2.
+
+### 1. Loading the Trained Pipeline
+
+The application loads the saved machine learning pipeline using Joblib.
+
+A function decorated with `@st.cache_resource` is used to load the model.
+
+This allows the trained pipeline to be loaded once and reused during the application session instead of being loaded again for every prediction.
+
+The application also makes the project's custom preprocessing function available when loading the saved pipeline.
+
+### 2. Single Review Analysis
+
+The first part of the application allows users to analyze one movie review at a time.
+
+The interface includes:
+
+- A text area for entering a movie review.
+- An Analyze button to start the prediction.
+- The predicted sentiment label.
+- A confidence score representing the model's estimated probability for the predicted class.
+
+The model returns one of two sentiment labels:
+
+- **Positive**
+- **Negative**
+
+The application uses `predict()` to obtain the predicted class and `predict_proba()` to obtain the probability estimates.
+
+The confidence score is displayed as a percentage.
+
+The result is also presented using a colored result area to make positive and negative predictions easier to distinguish.
+
+### 3. Input Validation
+
+The application validates the user's input before making a prediction.
+
+The following conditions are checked:
+
+- Empty or whitespace-only input.
+- Reviews containing fewer than three words.
+
+If the input does not meet the minimum requirements, the application displays an appropriate warning instead of attempting to classify it.
+
+### 4. Batch Sentiment Analysis
+
+The second part of the application allows users to analyze multiple reviews from a CSV file.
+
+Users can upload a CSV file containing movie reviews and select the column that contains the text to be analyzed.
+
+The application uses a dropdown menu to let users choose the appropriate text column.
+
+After selecting the column, the application processes the valid reviews and generates predictions.
+
+The resulting table includes the original data together with the prediction results and confidence scores.
+
+### 5. File Validation and Error Handling
+
+The application includes basic validation and error handling for uploaded CSV files.
+
+It handles common situations such as:
+
+- Uploading a file with an unsupported format.
+- Uploading an empty CSV file.
+- Uploading a CSV file that cannot be decoded or parsed.
+- Selecting a column that does not contain usable review text.
+- Rows containing empty or whitespace-only reviews.
+
+Appropriate error or warning messages are displayed to help users understand the problem.
+
+Empty review rows are not passed to the model for prediction.
+
+### 6. Prediction Summary and Visualization
+
+After batch analysis, the application displays a summary of the prediction results.
+
+The summary includes the number of positive and negative predictions.
+
+A bar chart is used to visualize the distribution of predicted sentiments.
+
+This provides a quick overview of the overall sentiment distribution in the uploaded reviews.
+
+### 7. Downloading Prediction Results
+
+Users can download the batch prediction results as a CSV file.
+
+The downloaded file contains the original data together with the generated sentiment labels and confidence scores.
+
+This allows users to save, review, and use the prediction results outside the Streamlit application.
+
+### 8. Feature Contribution Explanation
+
+As an additional feature, the application includes an explanation of words that contribute to a prediction.
+
+The explanation uses the TF-IDF features and Logistic Regression coefficients from the trained model.
+
+Words contributing toward a positive prediction are highlighted in green, while words contributing toward a negative prediction are highlighted in red.
+
+This provides a simple way to explore which words in a review are associated with the model's prediction.
+
+These highlighted contributions are approximate model-based explanations. They should not be interpreted as proof that an individual word independently determines the sentiment of a review.
+
 ## Technologies and Libraries
 
 The project is implemented in Python using the following libraries:
@@ -400,9 +525,15 @@ The project is implemented in Python using the following libraries:
 - `f1_score`
 - `GridSearchCV`
 
+**Week 3:**
+
+- The saved Scikit-learn pipeline
+- `predict()`
+- `predict_proba()`
+
 ## Model Evaluation
 
-Model evaluation is performed in two stages.
+Model evaluation is performed in two stages during the model development process.
 
 ### Week 1 Evaluation
 
@@ -429,6 +560,14 @@ The second stage evaluates three different model configurations and performs add
 The tuned Logistic Regression model achieves the best overall results, improving on the Week 1 baseline by **2.45 percentage points in Accuracy**.
 
 Precision and Recall are also examined through the classification report to provide a more balanced view of the model's performance.
+
+### Week 3 Application
+
+Week 3 focuses on using the trained model in an interactive application rather than training a new classifier.
+
+The Streamlit application uses the final Week 2 pipeline for both single-review and batch predictions.
+
+The confidence score displayed by the application is based on the probability returned by `predict_proba()`.
 
 ## Feature Analysis
 
@@ -492,6 +631,8 @@ The saved pipeline is also loaded again to verify that it produces predictions a
 
 The custom `clean_text()` function is maintained in `src/preprocessing.py` so that it remains importable when loading the saved pipeline.
 
+The same saved pipeline is used by the Streamlit application in Week 3.
+
 ## Making Predictions
 
 The final pipeline can classify new English movie reviews.
@@ -510,10 +651,16 @@ The model returns one of two labels:
 
 Unlike the initial Week 1 implementation, the complete Week 2 pipeline handles preprocessing and feature extraction automatically.
 
+In Week 3, the same pipeline is used inside the Streamlit application to make predictions through a graphical user interface.
+
+For individual reviews, the application displays the predicted sentiment and confidence score.
+
+For CSV files, the application generates predictions for valid review rows and allows users to download the results.
+
 ## Project Structure
 
 ```text
-imdb_sentiment_better-features-and-honest-evaluation/
+IMDB Movie Review Sentiment Analysis/
 │
 ├── app/
 │   └── app.py
@@ -524,7 +671,8 @@ imdb_sentiment_better-features-and-honest-evaluation/
 │
 ├── notebooks/
 │   ├── imdb_sentiment_analysis.ipynb
-│   └── better_features_and_honest_evaluation.ipynb
+│   ├── better_features_and_honest_evaluation.ipynb
+│   └── test_pipleline.ipynb
 │
 ├── src/
 │   └── preprocessing.py
@@ -537,26 +685,33 @@ imdb_sentiment_better-features-and-honest-evaluation/
 
 **Folder and File Description:**
 
-- `app/`: Contains the Streamlit application.
+- `app/`: Contains the Streamlit application developed in Week 3.
+- `app/app.py`: The main application file for individual and batch sentiment analysis.
 - `data/raw/`: Contains the original IMDB dataset.
-- `notebooks/`: Contains the Jupyter notebooks for Week 1 and Week 2.
+- `notebooks/`: Contains the Jupyter notebooks for the three project stages.
+- `imdb_sentiment_analysis.ipynb`: The notebook for Week 1 baseline sentiment analysis.
+- `better_features_and_honest_evaluation.ipynb`: The notebook for Week 2 feature improvement, model comparison, and evaluation.
+- `test_pipleline.ipynb`: The notebook used for testing the machine learning pipeline.
 - `src/`: Contains reusable preprocessing functions.
-- `sentiment_pipeline.joblib`: Stores the final trained machine learning pipeline.
-- `requirements.txt`: Lists the required Python libraries.
+- `src/preprocessing.py`: Contains the custom `clean_text()` function.
+- `sentiment_pipeline.joblib`: Stores the final trained machine learning pipeline from Week 2.
 - `.gitignore`: Specifies files and folders that should not be tracked by Git.
+- `requirements.txt`: Lists the required Python libraries.
 
 ## Installation and Usage
+
+Follow these steps to install the project and run the Streamlit application.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Barzin-Bagherzadeh/imdb_sentiment_better-features-and-honest-evaluation.git
+git clone https://github.com/Barzin-Bagherzadeh/sentiment_analyzer_web_app_with_streamlit.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd imdb_sentiment_better-features-and-honest-evaluation
+cd sentiment_analyzer_web_app_with_streamlit
 ```
 
 ### 3. Create a Virtual Environment
@@ -587,21 +742,35 @@ pip install -r requirements.txt
 
 ### 6. Run the Streamlit Application
 
+From the root directory of the project, run:
+
 ```bash
 python -m streamlit run app/app.py
 ```
 
 The application will open in your default web browser.
 
-### 7. Make a Prediction
+### 7. Analyze a Single Movie Review
 
-Enter an English movie review into the text area and click the prediction button.
+1. Open the **Single Review** section of the application.
+2. Enter an English movie review into the text area.
+3. Click the Analyze button.
+4. View the predicted sentiment and confidence score.
 
-The application uses the saved `sentiment_pipeline.joblib` model to predict whether the review expresses positive or negative sentiment.
+### 8. Analyze Multiple Reviews
+
+1. Open the **Batch Analysis** section.
+2. Upload a CSV file containing movie reviews.
+3. Select the column that contains the review text.
+4. Run the batch analysis.
+5. Review the prediction table and sentiment distribution chart.
+6. Download the results as a CSV file.
+
+**Note:** The application requires the saved `sentiment_pipeline.joblib` file and the project's preprocessing module to be available in their expected locations.
 
 ## Key Findings
 
-The experiments in Week 2 produced several important findings:
+The experiments across the first two weeks produced several important findings:
 
 - **TF-IDF improved performance:** The TF-IDF Logistic Regression model with unigrams achieved 90.30% accuracy, compared with 87.93% for the Week 1 Bag-of-Words baseline.
 - **Unigrams performed slightly better than bigrams:** Adding bigrams did not improve performance in this experiment. The unigram model achieved 90.30% accuracy, while the unigram + bigram model achieved 90.25%.
@@ -609,8 +778,10 @@ The experiments in Week 2 produced several important findings:
 - **Hyperparameter tuning provided a small improvement:** GridSearchCV identified the best parameters as `C=10` and `min_df=2`. The tuned Logistic Regression model achieved 90.38% accuracy and an F1-score of 0.905334.
 - **Feature analysis provided useful insights:** The model assigned positive and negative coefficients to words that were generally consistent with their sentiment.
 - **Error analysis highlighted language complexity:** Negation, sarcasm, mixed opinions, and context can make sentiment classification difficult.
+- **The final pipeline can be reused:** Saving preprocessing, feature extraction, and the classifier together makes it possible to use the trained model on new raw text without repeating the training process.
+- **The model can be used through a web interface:** Week 3 integrates the final pipeline into a Streamlit application for individual and batch sentiment analysis.
 
-Overall, the experiments show that improving feature extraction and tuning model parameters can lead to better sentiment classification performance.
+Overall, the experiments show that improving feature extraction and tuning model parameters can lead to better sentiment classification performance. The final stage also demonstrates how a trained machine learning model can be integrated into an interactive application.
 
 ## Limitations
 
@@ -621,6 +792,8 @@ Despite achieving good performance, the project has several limitations:
 - **Negation:** Expressions such as `not bad` can sometimes lead to incorrect predictions.
 - **Domain Dependency:** The model is trained on movie reviews and may not perform as well on text from other domains.
 - **Feature Limitations:** TF-IDF represents text using word frequencies and does not fully capture semantic relationships between words.
+- **Confidence Interpretation:** The probability returned by the classifier is an estimate and should not automatically be interpreted as a guarantee that a prediction is correct.
+- **Application Input:** The model is designed for English movie reviews. Its predictions may be less reliable for very short, non-English, or unrelated text.
 
 ## Future Improvements
 
@@ -633,6 +806,8 @@ Possible future improvements include:
 - Exploring deep learning models such as LSTM or BERT.
 - Testing the Streamlit application with a wider range of user-provided reviews.
 - Improving the model's ability to handle negation, sarcasm, and context.
+- Improving the visual presentation of prediction explanations.
+- Adding more detailed statistics and visualizations to batch analysis.
 
 ## License and Dataset Attribution
 
